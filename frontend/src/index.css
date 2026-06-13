@@ -1,0 +1,1355 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-primary: #04060A;
+  --bg-secondary: #080B12;
+  --bg-glass: rgba(8, 11, 18, 0.85);
+  --border-glass: rgba(255, 255, 255, 0.05);
+  --border-glass-glow: rgba(0, 242, 254, 0.12);
+  
+  /* Machine Custom Colors */
+  --color-asrs: #3B82F6;       /* Blue */
+  --color-amr: #06B6D4;        /* Cyan */
+  --color-c1: #F97316;         /* Orange */
+  --color-cobot: #8B5CF6;      /* Purple */
+  --color-c2: #10B981;         /* Green */
+  --color-warning: #EAB308;    /* Yellow */
+  --color-error: #EF4444;      /* Red */
+  --color-success: #84CC16;    /* Lime */
+  
+  --cyber-cyan: #00F2FE;
+  --cyber-emerald: #05FFC4;
+  --cyber-orange: #FF6C40;
+  --cyber-purple: #B5179E;
+  --cyber-slate: #64748B;
+  
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+  background-color: var(--bg-primary);
+  color: #F8FAFC;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.06) transparent;
+}
+
+html, body, #root {
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+body {
+  background-image: 
+    radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(139, 92, 246, 0.03) 0%, transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.003) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.003) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 50px 50px, 50px 50px;
+}
+
+/* Page Spacing Rules - STRICT 32px padding, 24px card gap, 48px section gap */
+.page-container {
+  padding: 32px; /* STRICT 32px padding */
+  display: flex;
+  flex-direction: column;
+  gap: 48px; /* STRICT 48px section gap */
+  width: 100%;
+  max-width: 1600px; /* STRICT 1600px max-width content area */
+  margin: 0 auto;
+}
+
+/* Flat Industrial Card Design System */
+.glass-panel {
+  background: #080C12;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px; /* Industrial corners */
+  box-shadow: none; /* Flat styling, no shadows */
+  padding: 16px; /* Spacing system: 16px */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover transitions - flat borders only, no scaling, no glow */
+.card-hover:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Precise Typography sizing & Line Heights - prevent any overlaps */
+.text-title-main {
+  font-family: 'Outfit', sans-serif;
+  font-size: 36px; /* STRICT 36px main title */
+  font-weight: 800;
+  line-height: 1.6; /* STRICT 1.6 line height */
+  letter-spacing: -0.02em;
+}
+
+.text-title-section {
+  font-family: 'Outfit', sans-serif;
+  font-size: 24px; /* STRICT 24px section title */
+  font-weight: 700;
+  line-height: 1.6; /* STRICT 1.6 line height */
+  letter-spacing: -0.01em;
+}
+
+.text-title-card {
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px; /* STRICT 16px card title */
+  font-weight: 600;
+  line-height: 1.6; /* STRICT 1.6 line height */
+}
+
+.text-desc {
+  font-size: 14px; /* STRICT 14px description font */
+  line-height: 1.6; /* STRICT 1.6 line height */
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.text-sub {
+  font-size: 13px; /* STRICT 13px subtext font */
+  line-height: 1.6; /* STRICT 1.6 line height */
+  color: #64748B;
+  font-weight: 400;
+}
+
+/* Custom Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.4);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 100px;
+  background: rgba(0, 242, 254, 0.2);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.5);
+}
+
+/* Layout shell structures - STRICT zero-overlap flex grid */
+.layout-shell {
+  display: flex;
+  flex-direction: row; /* Horizontal flow: Sidebar left, Workspace right */
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.top-navbar {
+  height: 70px;
+  background: rgba(8, 11, 18, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.main-workspace {
+  display: flex;
+  flex-direction: column; /* Vertical flow: Top Nav above content area */
+  flex: 1;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.workspace-body {
+  display: flex;
+  flex-direction: row; /* Horizontal flow: Content left, Right panel right */
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 70px);
+}
+
+.sidebar-nav {
+  width: 260px; /* Expanded Width */
+  flex-shrink: 0;
+  padding: 24px 16px;
+  background: rgba(8, 11, 18, 0.98);
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* REDUCED spacing to 16px */
+  transition: width 250ms cubic-bezier(0.4, 0, 0.2, 1), padding 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Hide scrollbar Firefox */
+  -ms-overflow-style: none; /* Hide scrollbar IE/Edge */
+}
+
+/* Hide scrollbar Chrome/Safari/Opera */
+.sidebar-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-nav.collapsed {
+  width: 72px; /* Collapsed Width */
+  padding: 24px 10px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 80px; /* STRICT height <= 100px */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  padding-bottom: 0px;
+  margin-bottom: 8px; /* Lift navigation immediately below */
+}
+
+.sidebar-nav.collapsed .sidebar-header {
+  justify-content: center;
+  align-items: center;
+}
+
+.sidebar-header-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #FFF;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+
+.sidebar-header-subtitle {
+  font-size: 8px;
+  color: #64748B;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* STRICT 12px spacing (vertical gap) */
+}
+
+.sidebar-section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px; /* STRICT 13px uppercase section title */
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #64748B;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.sidebar-card {
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  padding: 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.content-area-shell {
+  flex: 1;
+  overflow: auto; /* Center Workspace flex:1 overflow:auto */
+  background-color: var(--bg-primary);
+  height: 100%;
+}
+
+/* Gantt-specific sidebar override is REMOVED to keep globally fixed 260px width */
+
+.right-panel {
+  width: 320px; /* FIXED 320px width */
+  flex-shrink: 0;
+  overflow-y: auto;
+  background: rgba(4, 6, 10, 0.98);
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+  height: 100%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.right-panel.collapsed {
+  width: 0px;
+  overflow: hidden;
+  border-left-width: 0px;
+  opacity: 0;
+}
+
+/* Sidebar links and active borders */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 52px; /* STRICT 52px height */
+  padding: 16px;
+  border-radius: 16px; /* STRICT 16px border radius */
+  width: 100%;
+  font-size: 15px; /* STRICT 15px typography size */
+  font-weight: 500; /* Medium */
+  color: #94A3B8;
+  border: 1px solid transparent;
+  transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  background: transparent;
+  outline: none;
+  text-decoration: none;
+  white-space: nowrap;
+  gap: 16px;
+}
+
+.sidebar-nav.collapsed .sidebar-link {
+  justify-content: center;
+  padding: 16px 0;
+  gap: 0;
+}
+
+.sidebar-link:hover {
+  color: #00F2FE;
+  background: rgba(0, 242, 254, 0.02);
+  border-color: rgba(0, 242, 254, 0.08);
+}
+
+.sidebar-link.active-link {
+  color: #00F2FE;
+  background: rgba(0, 242, 254, 0.05);
+  border-color: rgba(0, 242, 254, 0.3);
+  box-shadow: 0 0 16px rgba(0, 242, 254, 0.12), inset 0 0 8px rgba(0, 242, 254, 0.04);
+}
+
+.sidebar-label {
+  font-weight: 500;
+  transition: opacity 200ms ease, max-width 200ms ease, visibility 200ms ease;
+  opacity: 1;
+  max-width: 160px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sidebar-nav.collapsed .sidebar-label {
+  opacity: 0;
+  max-width: 0;
+  visibility: hidden;
+}
+
+.sidebar-status {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-status.expanded {
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 14px;
+  width: 100%;
+}
+
+.sidebar-status.collapsed {
+  justify-content: center;
+  padding: 8px 0;
+  background: transparent;
+  border: 1px solid transparent;
+  width: 100%;
+}
+
+/* Gantt Fixed Label + Scrollable Timeline Grid */
+.gantt-grid-container {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr); /* STRICT fixed 140px left column, auto right timeline */
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg-glass);
+  border-radius: 20px;
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.gantt-labels-column {
+  width: 140px; /* FIXED 140px left labels column */
+  flex-shrink: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(4, 7, 12, 0.95);
+  display: flex;
+  flex-direction: column;
+  z-index: 15; /* ABOVE timeline content lines but below header */
+  position: sticky;
+  left: 0;
+  overflow: hidden;
+}
+
+.gantt-timeline-area {
+  flex-grow: 1;
+  overflow-x: auto; /* scrollable timeline area! */
+  position: relative;
+}
+
+/* Gantt timeline row height strictly 100px */
+.gantt-row-lane {
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gantt activity bars height strictly 48px */
+.gantt-activity-bar {
+  height: 48px; /* STRICT 48px activity bar height */
+  position: absolute;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+
+.gantt-activity-bar:hover {
+  filter: brightness(1.25);
+  transform: scaleY(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.25); /* STRICT hover glow */
+}
+
+/* Control buttons indicators */
+.control-btn {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #94A3B8;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease-in-out;
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #FFF;
+}
+
+.control-btn.active-play {
+  background: rgba(132, 204, 22, 0.08);
+  border-color: rgba(132, 204, 22, 0.2);
+  color: var(--color-success);
+}
+.control-btn.active-play:hover {
+  background: var(--color-success);
+  color: #000;
+}
+
+.control-btn.active-pause {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: var(--color-error);
+}
+.control-btn.active-pause:hover {
+  background: var(--color-error);
+  color: #FFF;
+}
+
+/* Terminal Log View styling */
+.terminal-card {
+  font-family: 'JetBrains Mono', monospace;
+  background: #030509;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+}
+
+.terminal-line {
+  line-height: 1.6;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.005);
+}
+
+/* Animations */
+@keyframes belt-flow {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.animate-belt {
+  stroke-dasharray: 6, 4;
+  animation: belt-flow 1s linear infinite;
+}
+
+.active-pulse {
+  /* Disabled glow pulse animation to enforce flat industrial styling */
+}
+
+@keyframes cobot-work {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(15deg) translate(2px, -3px);
+  }
+}
+.cobot-active {
+  animation: cobot-work 0.6s infinite ease-in-out;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Skeleton Loading Blocks */
+.skeleton-box {
+  background: linear-gradient(90deg, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.02) 75%);
+  background-size: 200% 100%;
+  animation: loading-pulse 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Premium KPI Panel Micro-Animations */
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slideDownFade {
+  animation: slideDownFade 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Playback Cursor Breathing keyframes */
+@keyframes softPulseGlow {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.animate-liveCursorPulse {
+  animation: softPulseGlow 3.0s ease-in-out infinite;
+}
+
+/* Page Gap adjustment when Gantt active to fit Toolbar Card, Gantt Card, and Snapshot Explorer nicely */
+.gantt-active .page-container {
+  gap: 24px !important;
+}
+
+/* ========================================================================= */
+/* SCADA INDUSTRIAL PLATFORM DESIGN SYSTEM */
+/* ========================================================================= */
+
+.scada-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  width: 100%;
+}
+
+.scada-control-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  height: 50px;
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+}
+
+.scada-btn {
+  background: rgba(8, 12, 18, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  color: #E2E8F0 !important;
+  padding: 8px 16px !important;
+  border-radius: 6px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+}
+
+.scada-btn:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+.scada-btn:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+.scada-btn.active-play {
+  border-color: rgba(132, 204, 22, 0.3) !important;
+  color: #84CC16 !important;
+}
+
+.scada-btn.active-pause {
+  border-color: rgba(239, 68, 68, 0.3) !important;
+  color: #EF4444 !important;
+}
+
+.scada-kpi-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  gap: 20px !important;
+  width: 100% !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+}
+
+.scada-kpi-card {
+  background: rgba(8, 12, 18, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 10px !important;
+  padding: 18px !important;
+  min-height: 140px !important;
+  max-height: 180px !important;
+  align-self: stretch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: border-color 0.2s ease !important;
+}
+
+.scada-kpi-card:hover {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.scada-kpi-card-state {
+  background: rgba(8, 12, 18, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 10px !important;
+  padding: 18px !important;
+  min-height: 140px !important;
+  max-height: 220px !important;
+  align-self: stretch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: border-color 0.2s ease !important;
+}
+
+.scada-kpi-card-state:hover {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.scada-panel {
+  background: rgba(8, 12, 18, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.scada-preview-panel {
+  background: rgba(8, 12, 18, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  min-height: 620px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.scada-machine-strip {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  align-items: stretch !important;
+}
+
+.scada-machine-card {
+  background: #05080e !important;
+  border: 1px solid rgba(255, 255, 255, 0.03) !important;
+  border-radius: 6px !important;
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  text-align: center !important;
+  min-height: 80px !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease !important;
+}
+
+.scada-machine-card:hover {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.scada-label {
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  font-weight: 600 !important;
+  color: #94A3B8 !important;
+  line-height: 1.2 !important;
+}
+
+.scada-value {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  line-height: 1.2 !important;
+}
+
+.scada-subtext {
+  font-size: 13px !important;
+  color: #CBD5E1 !important;
+  line-height: 1.4 !important;
+}
+
+.scada-arrow {
+  color: #64748B !important;
+  font-weight: 700 !important;
+  font-size: 10px !important;
+}
+
+/* Event Timeline Rebuild Classes */
+.scada-timeline-card {
+  background: rgba(8, 12, 18, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.scada-timeline-card-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  padding-bottom: 8px !important;
+}
+
+.scada-timeline-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+}
+
+.scada-timeline-th {
+  text-align: left !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  font-weight: 600 !important;
+  color: #64748B !important;
+  padding: 8px 12px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.scada-timeline-td {
+  font-size: 12px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  color: #E2E8F0 !important;
+  padding: 8px 12px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02) !important;
+}
+
+.scada-timeline-row:hover {
+  background: rgba(255, 255, 255, 0.01) !important;
+}
+
+.scada-status-chip {
+  padding: 2px 8px !important;
+  border-radius: 4px !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  border: 1px solid transparent !important;
+}
+
+.scada-status-completed {
+  background: rgba(16, 185, 129, 0.08) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+  color: #10B981 !important;
+}
+
+.scada-status-active {
+  background: rgba(6, 182, 212, 0.08) !important;
+  border-color: rgba(6, 182, 212, 0.3) !important;
+  color: #06B6D4 !important;
+}
+
+.scada-status-waiting {
+  background: rgba(100, 116, 139, 0.08) !important;
+  border-color: rgba(100, 116, 139, 0.3) !important;
+  color: #94A3B8 !important;
+}
+
+/* Machine States Table Style - SCADA Rigid Alignment */
+.scada-machine-table {
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+}
+
+.scada-machine-row {
+  height: 48px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+.scada-machine-row:last-child {
+  border-bottom: none !important;
+}
+
+.scada-machine-table th {
+  padding: 0 12px 8px 12px !important;
+  line-height: 1.4 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  letter-spacing: 0.2px !important;
+}
+
+.scada-machine-row td {
+  padding: 0 12px !important;
+  line-height: 1.4 !important;
+  vertical-align: middle !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Product States Grid - Compact Operational Board */
+.scada-product-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+.scada-product-row {
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 8px !important;
+  background: #05080E !important;
+  border: 1px solid rgba(255, 255, 255, 0.04) !important;
+  border-radius: 4px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.3px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Product Journey Row - Strict 3-Column Grid Layout */
+.scada-journey-row {
+  height: 36px !important;
+  display: grid !important;
+  grid-template-columns: 40px 20px 1fr !important;
+  align-items: center !important;
+  padding: 0 8px !important;
+  background: #05080E !important;
+  border: 1px solid rgba(255, 255, 255, 0.04) !important;
+  border-radius: 4px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.scada-journey-row span {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Resource Occupancy Row - Flat Flex Layout */
+.scada-occupancy-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: 36px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.scada-occupancy-row span {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Diagnostics Feed Scrollable Box */
+.scada-diagnostics-feed {
+  max-height: 180px !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.scada-diagnostics-row {
+  display: flex !important;
+  align-items: center !important;
+  padding: 6px 8px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.scada-diagnostics-row:last-child {
+  border-bottom: none !important;
+}
+
+/* ========================================================================= */
+/* SCADA REPORTS PAGE PERFORMANCE & ANALYTICS CONSOLE */
+/* ========================================================================= */
+
+.scada-reports-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  width: 100% !important;
+  background: #080C12 !important;
+  color: #F8FAFC !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  box-sizing: border-box !important;
+  /* The Reports page must prioritize INFORMATION DENSITY and VISUAL CLARITY over decorative spacing */
+}
+
+/* KPI Summary Strip */
+.scada-reports-kpi-strip {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 16px !important;
+  width: 100% !important;
+}
+
+.scada-reports-kpi-card {
+  background: #080C12 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 12px 16px !important;
+  border-radius: 4px !important;
+  height: 76px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+
+.scada-reports-kpi-label {
+  font-size: 11px !important;
+  color: #94A3B8 !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.scada-reports-kpi-value {
+  font-size: 20px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Middle Analytics Panel Layout */
+.scada-reports-panel {
+  background: #080C12 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 16px !important;
+  border-radius: 4px !important;
+  height: 280px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.scada-reports-panel-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+  padding-bottom: 8px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.scada-reports-panel-title {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #FFFFFF !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Timeline Panel */
+.scada-reports-timeline-panel {
+  background: #080C12 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 16px !important;
+  border-radius: 4px !important;
+  height: 300px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Table Panel & Scrolling Container */
+.scada-reports-table-panel {
+  background: #080C12 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 16px !important;
+  border-radius: 4px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+}
+
+.scada-reports-table-scroll {
+  max-height: 240px !important;
+  overflow-y: auto !important;
+}
+
+/* Live Factory Re-Architecture Hero & Grid Layouts */
+.live-factory-hero {
+  width: 100% !important;
+  min-height: 720px !important;
+  height: 72vh !important;
+  max-height: 900px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 20px !important;
+  box-sizing: border-box !important;
+}
+
+.live-factory-hero > div {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+
+.live-factory-hero svg {
+  width: 100% !important;
+  height: 100% !important;
+  flex-grow: 1 !important;
+  object-fit: contain !important;
+}
+
+.live-factory-bottom-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 20px !important;
+  align-items: start !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+@media (min-width: 1024px) {
+  .live-factory-bottom-grid {
+    grid-template-columns: 60% 40% !important;
+  }
+}
+
+.live-analytics-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 20px !important;
+  align-items: start !important;
+}
+
+@media (min-width: 1024px) {
+  .live-analytics-grid {
+    grid-template-columns: 65% 35% !important;
+  }
+}
+
+/* Industrial Settings SCADA Console Styles */
+.settings-status-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .settings-status-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .settings-status-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.settings-status-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--bg-secondary);
+  border: 1px solid #1A2638;
+  border-radius: 10px;
+  height: 80px;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .settings-grid {
+    grid-template-columns: 60% 40%;
+  }
+}
+
+.settings-panel {
+  background-color: var(--bg-secondary);
+  border: 1px solid #1A2638;
+  border-radius: 4px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #F8FAFC;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #1A2638;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  align-items: center;
+  min-height: 32px;
+}
+
+.settings-row-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+}
+
+.settings-toggle-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  min-height: 22px;
+  white-space: nowrap;
+}
+
+.chip-success {
+  background-color: rgba(5, 255, 196, 0.1);
+  color: var(--cyber-emerald);
+  border: 1px solid rgba(5, 255, 196, 0.2);
+}
+
+.chip-warning {
+  background-color: rgba(234, 179, 8, 0.1);
+  color: var(--color-warning);
+  border: 1px solid rgba(234, 179, 8, 0.2);
+}
+
+.settings-row-divided {
+  border-bottom: 1px solid rgba(26, 38, 56, 0.4);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.settings-row-divided:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.settings-status-card span,
+.settings-row span,
+.settings-row-toggle span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Gantt Timeline Industrial SCADA Console Styles */
+.gantt-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gantt-machine-lane {
+  min-height: 72px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background-color 150ms ease-in-out;
+}
+
+.gantt-task-bar {
+  height: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: filter 150ms ease-in-out;
+}
+
+.gantt-task-bar:hover {
+  filter: brightness(1.25) !important;
+}
+
+.gantt-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gantt-machine-lane span,
+.gantt-task-bar span,
+.gantt-summary-strip span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+
+
+
+
+
