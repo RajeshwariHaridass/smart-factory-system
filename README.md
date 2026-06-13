@@ -176,13 +176,14 @@ Configuration tools for adjusting auto-run frequency and resetting global states
 2. **MQTT & IoT Connectivity**: Connect to active IoT edge controllers or MQTT brokers (e.g. HiveMQ, Mosquitto) for real-time physical telemetry.
 3. **Live Sensor Streaming**: Render streaming timeseries data with WebSockets for physical equipment diagnostic graphs.
 4. **AI-Based Production Optimization**: Introduce heuristic algorithms or reinforcement learning models for automated deadlock resolution.
+5. **Containerization**: Deploy the full system via Docker and Docker Compose for seamless cloud-native scaling.
 
 ---
 
 ## Author
 
 **Rajivarthini**  
-GitHub: [@RajeshwariHaridass](https://github.com/RajeshwariHaridass)
+GitHub: [@rajivarthini](https://github.com/rajivarthini)
 
 ---
 
