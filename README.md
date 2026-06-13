@@ -183,7 +183,7 @@ Configuration tools for adjusting auto-run frequency and resetting global states
 ## Author
 
 **Rajivarthini**  
-GitHub: [@rajivarthini](https://github.com/rajivarthini)
+GitHub: [@RajeshwariHaridass](https://github.com/RajeshwariHaridass)
 
 ---
 
