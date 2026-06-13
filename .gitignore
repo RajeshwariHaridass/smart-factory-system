@@ -1,38 +1,29 @@
-# Python virtual environment
-venv/
-.venv/
-env/
-ENV/
-
-# Python cache and testing
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Node modules and build files
-node_modules/
+# Frontend
 frontend/node_modules/
 frontend/dist/
-dist/
 
-# IDEs and editors
+# Python Virtual Environment
+backend/venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment Variables
+.env
+
+# Logs
+*.log
+
+# Databases
+*.db
+*.sqlite3
+
+# IDE Files
 .vscode/
 .idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
 
-# OS files
+# Operating System Files
 .DS_Store
 Thumbs.db
-
-# Sensitive files
-.env
-.env.local
-.env.*.local
